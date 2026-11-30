@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       VITE_SUPABASE_URL: https://jimymkzejbhuseozunxl.supabase.co
       VITE_SUPABASE_ANON_KEY: sb_publishable_hm6ZfkkpzWl6qAoZnQA-kg_68P53935
