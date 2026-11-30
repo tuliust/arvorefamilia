@@ -4,7 +4,7 @@
 
 ## 1. Escopo e responsabilidades
 
-A árvore apresenta pessoas, relações e perspectivas familiares em agrupamentos e gerações. A fonte de dados é o Supabase real; não inferir novas relações por conveniência visual, alterar vínculos para corrigir layout ou duplicar uma pessoa como Pai e Mãe quando há apenas um vínculo parental seguro. Este documento é responsável pelos contratos de visualização, filtros, conectores, status conjugal, painel e exportação. O modelo completo de dados, regras de autorização, perfis e vínculos de contas serão tratados nos documentos especializados; guard de frontend não substitui RLS/RPC.
+A árvore apresenta pessoas, relações e perspectivas familiares em agrupamentos e gerações. A fonte de dados é o Supabase real; não inferir novas relações por conveniência visual, alterar vínculos para corrigir layout ou duplicar uma pessoa como Pai e Mãe quando há apenas um vínculo parental seguro. Este documento é responsável pelos contratos de visualização, filtros, conectores, status conjugal, painel e exportação. O modelo completo de dados, regras de autorização, perfis e vínculos de contas estão tratados em [banco](BANCO_DE_DADOS.md), [perfis](PERFIS_E_VINCULOS.md) e [segurança](SEGURANCA_E_PRIVACIDADE.md); guard de frontend não substitui RLS/RPC.
 
 ## 2. Rotas e estrutura da experiência
 

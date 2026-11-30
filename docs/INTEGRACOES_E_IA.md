@@ -4,6 +4,8 @@
 
 Blocos agrupados por responsabilidade; fontes versionadas identificadas ao final de cada seção. Regras históricas devem ser verificadas contra código e requisitos aprovados; este documento não comprova homologação. Consulte [auditoria](../AUDITORIA_E_MAPA.md).
 
+**Governança vigente em 29/11/2026:** execução somente por conectores; não acionar GitHub Actions, deploy, migrations/repair, reativação de executores ou testes com dados reais. Comandos operacionais deste documento são referências para futura execução autorizada, não ordens para executar agora.
+
 ## Notificações na experiência do membro
 
 ### Notificações no header
@@ -533,7 +535,7 @@ src/app/services/googleCalendarService.ts
 supabase/functions/google-calendar-auth/index.ts
 supabase/functions/google-calendar-callback/index.ts
 supabase/functions/google-calendar-sync/index.ts
-docs/funcionalidades/CALENDARIO_FAMILIAR.md
+docs/FUNCIONALIDADES_E_MODULOS.md
 ```
 
 Regras:
@@ -656,7 +658,7 @@ Bloqueio por usuário não cadastrado como test user não é bug de frontend.
 
 ### 7. Edge Functions
 
-Comandos úteis:
+Comandos de referência para futura janela autorizada; não executar deploy durante revisão documental:
 
 ```bash
 supabase functions list
@@ -733,7 +735,7 @@ OAuth pode depender de tabelas/conexões no banco.
 Se houver alteração de schema:
 
 ```txt
-Criar migration e seguir MIGRATIONS_SUPABASE.md.
+Criar migration revisada e seguir docs/operacao/MIGRATIONS_SUPABASE.md; não aplicar sem autorização.
 ```
 
 Se a mudança for apenas consent screen, redirect URI, test user ou secret:

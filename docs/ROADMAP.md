@@ -1,6 +1,6 @@
 # Roadmap — ARVOREFAMILIA
 
-**Atualização editorial: 29/11/2026.** Este documento não substitui o checklist vivo PROJETOS 2027, nem encerra ações por inferência. Consulte os IDs ARV na planilha oficial e a [issue de acompanhamento #54](https://github.com/tuliust/arvorefamilia/issues/54).
+**Atualização editorial: 29/11/2026.** Este documento não substitui o checklist vivo PROJETOS 2027, nem encerra ações por inferência. Consulte os IDs ARV na planilha oficial.
 
 ## Baseline e restrições
 
@@ -16,7 +16,12 @@ Main de referência a21cdef8; aplicação reconciliada localmente em 23/11/2026 
 | ARV-013 | Homologação | Typecheck, Vitest, build e E2E; QA autenticado e visual por papel |
 | ARV-014 | Documentação | Estrutura, originais, revisão, links e adoção no repositório |
 | ARV-015/016/017 | Main, produção e branches | Revisão, CI, aprovação, rollback e domínios preservados |
+| ARV-018 | Sincronização Windows | Verificar estado após integração, sem apagar trabalho local |
 | ARV-019/020 | Backup definitivo e encerramento | Restauração verificada e critérios de aceite |
+
+## Restrição de execução vigente
+
+A planilha Orientações, consultada em 29/11/2026, suspende os executores computacionais e Actions; não reativar, executar deploy, migrations/repair ou testes sobre dados reais. ARV-015 depende de ARV-010, 011, 012, 013 e 014; ARV-016 depende da homologação e integração; ARV-017 depende de produção validada. Documentação organizada não encerra riscos, testes ou backups.
 
 ## Pendências funcionais
 

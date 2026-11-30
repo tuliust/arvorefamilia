@@ -4,6 +4,8 @@
 
 Blocos agrupados por responsabilidade; fontes versionadas identificadas ao final de cada seção. Regras históricas devem ser verificadas contra código e requisitos aprovados; este documento não comprova homologação. Consulte [auditoria](../AUDITORIA_E_MAPA.md).
 
+**Governança vigente em 29/11/2026:** execução somente por conectores; não acionar GitHub Actions, deploy, migrations/repair, reativação de executores ou testes com dados reais. Comandos operacionais deste documento são referências para futura execução autorizada, não ordens para executar agora.
+
 ## Módulos e fluxos administrativos
 
 ### Pessoas e perfil administrativo
@@ -395,7 +397,7 @@ supabase functions deploy publish-scheduled-site-settings --no-verify-jwt
 
 *Origem: [`docs/admin-home-configuracoes-publicas.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/admin-home-configuracoes-publicas.md).*
 
-### GitHub Actions cron
+### Agendamento versionado (referência histórica; execução suspensa)
 
 Workflow:
 
@@ -403,7 +405,7 @@ Workflow:
 .github/workflows/publish-scheduled-site-settings.yml
 ```
 
-Ele roda a cada 15 minutos e também pode ser acionado manualmente com `workflow_dispatch`.
+O workflow versionado declara cron a cada 15 minutos e acionamento manual. Isso não demonstra execução atual. Pela governança vigente, não disparar nem reativar Actions; avaliar agendador autorizado e validar em ambiente isolado antes de implantação.
 
 Secrets necessários no GitHub:
 
@@ -447,7 +449,7 @@ QA específico:
 7. Clicar em `Executar vencidas` no admin.
 8. Confirmar que a publicação foi aplicada.
 9. Confirmar novo registro em `Histórico`.
-10. Testar workflow manual no GitHub Actions.
+10. Validar o handler de agendamento com mock/fixture em ambiente isolado; não disparar Actions ou publicação real sob a regra vigente.
 11. Confirmar que chamada sem `x-cron-secret` falha quando o segredo está configurado.
 12. Conferir `/duvidas` com o mesmo background, rodapé público e links configurados em `/admin/home`.
 13. Executar a RPC `get_site_visual_settings_audit_changes` para um registro de auditoria e confirmar retorno campo a campo.
@@ -457,7 +459,7 @@ QA específico:
 
 ### Limites conhecidos
 
-- O cron GitHub Actions não roda exatamente a cada 15 minutos; o GitHub pode atrasar execuções.
+- O cron histórico do GitHub pode sofrer atrasos; a execução vigente e a adoção de agendador autorizado precisam de confirmação.
 - A publicação agendada depende da Edge Function estar deployada e dos secrets estarem configurados.
 - O comparativo atual é textual/campo a campo. Comparativo visual por screenshots é uma etapa futura.
 - A auditoria detalhada mostra valores textuais retornados pela RPC. Campos JSON extensos, como `draft_payload`, podem aparecer serializados.

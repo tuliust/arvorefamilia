@@ -8,7 +8,7 @@ Acesse o [índice canônico e instruções permanentes](docs/README.md). Consult
 
 ## Desenvolvimento local
 
-No diretório local existente, verificar estado antes de sincronizar. Não substituir o projeto real ou dados familiares por mocks. A instalação requer Node/npm compatíveis com o projeto. O CI versionado usa Node 22; o ambiente de referência Vercel usa Node 24.x. Confirmar as versões do ambiente local.
+No diretório local existente (referência de retomada C:\Users\Tulius\Documents\github\arvorefamilia), verificar estado antes de sincronizar. Não substituir o projeto real ou dados familiares por mocks. A instalação requer Node/npm compatíveis com o projeto. O CI versionado usa Node 22; o ambiente de referência Vercel usa Node 24.x. Confirmar as versões do ambiente local.
 
 ```powershell
 git status --short --branch
@@ -28,6 +28,9 @@ Configurar .env.local com VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY do projeto 
 - Produção de referência: https://familiasouzabarros.com.br. O subdomínio novo tem vínculo independente e não deve ser alterado por limpeza documental.
 
 ## Validação e publicação
+
+**Governança vigente em 29/11/2026:** execução somente por conectores; não acionar GitHub Actions, deploy, migrations/repair, reativação de executores ou testes com dados reais. Comandos operacionais deste documento são referências para futura execução autorizada, não ordens para executar agora.
+
 
 ```powershell
 npm.cmd run typecheck

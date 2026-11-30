@@ -2,6 +2,8 @@
 
 Revisão documental: 29/11/2026. Baseline da aplicação a21cdef8e2be06a36135fdae0686a90f54d8d0b3. Esta estrutura substitui os guias ativos anteriores nesta branch de revisão; somente a adoção na main torna esta estrutura a referência principal. O histórico não constitui instrução vigente. Os contratos reunidos refletem fontes versionadas e confrontos parciais com código; não certificam todos os fluxos nem segurança de produção.
 
+**Governança vigente em 29/11/2026:** execução somente por conectores; não acionar GitHub Actions, deploy, migrations/repair, reativação de executores ou testes com dados reais. Comandos operacionais deste documento são referências para futura execução autorizada, não ordens para executar agora.
+
 ## Índice por responsabilidade
 
 | Documento | Responsabilidade |

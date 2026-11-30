@@ -16,3 +16,7 @@ Referências adicionais preservadas por commit: [continuidade de novembro](https
 ## Versões de branches anteriores
 
 O manifesto registra também as 28 versões exclusivas adicionais copiadas em fontes_originais/branches/<sha-curto>/, preservando o blob original. Consultar as refs e caminhos no manifesto e no mapa de auditoria. São fontes históricas, não instruções vigentes.
+
+## Integridade SHA-256
+
+[Manifesto SHA-256](MANIFESTO_SHA256.txt) contém 56 arquivos cujos bytes retornados e tamanhos coincidem com a árvore. A exceção OAuth é descrita na [auditoria](../../AUDITORIA_E_MAPA.md); não confundir hash calculado de retorno divergente com hash certificado. O manifesto Git cobre as 57 cópias. Verificação local futura, a partir de docs/historico, com sha256sum -c MANIFESTO_SHA256.txt (ou Get-FileHash no PowerShell).

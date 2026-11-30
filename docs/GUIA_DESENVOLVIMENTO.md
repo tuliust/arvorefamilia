@@ -2,9 +2,15 @@
 
 Revisão documental: 29/11/2026. Trabalhar somente no repositório e Supabase originais. Baseline da aplicação a21cdef8. A reconciliação local anterior não equivale a homologação completa. Não alterar ambientes para produzir documentação.
 
-## Retomada segura
+## Identificação e retomada segura
+
+A fotografia de continuidade de 23/11/2026 registra main/local/Vercel no SHA a21cdef8; o responsável confirmou acesso local com banco real. Projeto Supabase arvorefamilia, ref jimymkzejbhuseozunxl, região sa-east-1, URL https://jimymkzejbhuseozunxl.supabase.co; selecionar a organização correta. Vercel arvorefamilia, produção familiasouzabarros.com.br. A configuração e a execução atuais exigem verificação própria. [Fotografia preservada](historico/fontes_originais/branches/35f856e3/docs/STATUS_E_CONTINUIDADE.md).
+
+**Governança vigente em 29/11/2026:** execução somente por conectores; não acionar GitHub Actions, deploy, migrations/repair, reativação de executores ou testes com dados reais. Comandos operacionais deste documento são referências para futura execução autorizada, não ordens para executar agora.
+
 
 ```powershell
+cd C:\Users\Tulius\Documents\github\arvorefamilia
 git status --short --branch
 git fetch origin
 git branch -vv
