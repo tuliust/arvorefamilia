@@ -682,7 +682,7 @@ export async function isPersonAlreadyLinked(pessoaId: string) {
   return { error: undefined, alreadyLinked: Boolean((data as FirstAccessPersonPreview | null)?.already_used) };
 }
 
-async function ensureOwnFirstAccessLink(userId: string, pessoaId: string) {
+async function ensureOwnFirstAccessLink(pessoaId: string) {
   const { data, error } = await supabase
     .rpc('ensure_first_access_person_link', { target_pessoa_id: pessoaId })
     .maybeSingle();
@@ -707,13 +707,11 @@ async function ensureOwnFirstAccessLink(userId: string, pessoaId: string) {
     }
   }
 
-  return linkUserToPerson({
-    userId,
-    pessoaId,
-    relacaoComPerfil: 'Sou esta pessoa',
-    principal: true,
-    dadosConfirmados: false,
-  });
+  // Do not bypass the server-side authorization path when the RPC fails.
+  return {
+    error: 'Não foi possível confirmar o vínculo pelo serviço autorizado.',
+    data: null as UserPersonLinkRecord | null,
+  };
 }
 
 function getMetadataPessoaId(user: User) {
@@ -786,7 +784,7 @@ export async function resolveFirstAccessLinkForUser(user: User): Promise<LinkRes
     return { status: 'error', error: profile.error, data: null, created: false };
   }
 
-  const link = await ensureOwnFirstAccessLink(user.id, pessoaId);
+  const link = await ensureOwnFirstAccessLink(pessoaId);
 
   if (link.error === 'person_not_found') {
     return { status: 'person-not-found', data: null, created: false };
@@ -895,7 +893,7 @@ export async function updateOwnLinkedPerson(pessoaId: string, payload: EditableO
     return { error: 'Sua conta não está vinculada a esta pessoa.', data: null as Pessoa | null };
   }
 
-  if (editableLink.can_edit === false) {
+  if (editableLink.can_edit === false || editableLink.permission_role === 'viewer') {
     return { error: 'Você não tem permissão para editar este perfil.', data: null as Pessoa | null };
   }
 
