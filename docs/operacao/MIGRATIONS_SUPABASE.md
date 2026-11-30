@@ -31,8 +31,8 @@ A branch atual possui diretório versionado `supabase/migrations`. As fontes SQL
 - Não copiar SQL legado para produção sem adaptar ao estado atual do banco.
 - Sempre validar RLS depois de criar ou alterar tabela.
 - Manter migrations numeradas em `supabase/migrations` quando houver alteração de schema, RLS, policy, view ou RPC.
-- Timestamps de migrations devem ser únicos.
-- Arquivos SQL devem permanecer em UTF-8 sem BOM.
+- Timestamps de migrations devem ser únicos; versões duplicadas comprometem o registro em `supabase_migrations.schema_migrations`.
+- Arquivos SQL devem permanecer em UTF-8 sem BOM; erro de sintaxe no primeiro caractere pode indicar BOM invisível.
 - Status conjugal permanece inferido pelos campos existentes; não criar migration de `status_conjugal` sem decisão explícita de schema.
 - Vínculos de responsáveis pessoa-a-pessoa devem usar `person_responsible_links`.
 - Catálogo administrativo de notificações deve usar `admin_notification_catalogs`.

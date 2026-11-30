@@ -96,7 +96,7 @@ A fonte de verdade é `src/app/routes.tsx`.
 - Rotas administrativas: `/admin`, `/aprovacoes` e subrotas administrativas.
 - Guards principais: `ProtectedRoute`, `MemberRoute`, `TreeAccessRoute` e checagens administrativas.
 
-Detalhes operacionais ficam em `arquitetura/ROTAS_E_GUARDS.md`.
+Detalhes de rotas e guards ficam nas seções seguintes deste documento; instalação e operação ficam no [guia de desenvolvimento](GUIA_DESENVOLVIMENTO.md).
 
 *Origem: [`docs/arquitetura/DECISOES_ARQUITETURAIS.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/arquitetura/DECISOES_ARQUITETURAIS.md).*
 
@@ -647,8 +647,8 @@ Handlers de `touchmove`/`touchend` devem avaliar scroll interno antes de chamar 
 
 ### Mapa familiar e árvore
 
-- `funcionalidades/MAPA_FAMILIAR_VIEW.md`: contrato das views `/mapa-familiar`, `/mapa-familiar-horizontal` e `/linha-geracional`.
-- `funcionalidades/ARVORE_LEGENDAS_CONECTORES_PAINEL.md`: painéis, conectores, legendas, seletor de visualização e edição da árvore.
+- `ARVORE_E_RELACIONAMENTOS.md`: contrato das views `/mapa-familiar`, `/mapa-familiar-horizontal` e `/linha-geracional`.
+- `ARVORE_E_RELACIONAMENTOS.md`: painéis, conectores, legendas, seletor de visualização e edição da árvore.
 
 #### Mapa completo mobile por modelo de nós
 
@@ -1096,3 +1096,7 @@ Regras:
 O diretório src/app concentra components, contexts, lib, pages, services, types e routes.tsx. O diretório supabase/migrations contém SQL versionado; supabase/functions contém Edge Functions. ReactFlow/Dagre permanecem dependência/legado técnico, não renderer público principal. Consulte o [índice](README.md) para a estrutura documental atual; [guia de desenvolvimento](GUIA_DESENVOLVIMENTO.md) para instalação, variáveis e comandos; [banco de dados](BANCO_DE_DADOS.md) para migrations e SQL legado; [segurança](SEGURANCA_E_PRIVACIDADE.md) para permissões e ferramentas destrutivas; [deploy](operacao/DEPLOY.md) para publicação. Rotas antigas /minha-arvore, /genealogia e /visao-completa não devem ser reativadas; /minha-arvore/editar é compatibilidade protegida que redireciona a /meus-dados. Nenhum procedimento destrutivo ou publicação é autorizado por este documento.
 
 A fonte integral do README anterior permanece [arquivada](historico/fontes_originais/README.md).
+
+## Fronteira de acesso confirmada no código
+
+Na baseline a21cdef8, `src/app/routes.tsx` envolve `/pessoa/:id` e `/pessoas/:id` em `MemberRoute`; portanto, “perfil público” em contratos históricos significa a apresentação de perfil na área familiar, e não acesso anônimo. `/minha-arvore/editar` é alias protegido com `RedirectToMeusDados`. A existência de um guard não comprova autorização de leitura/escrita no backend. O contrato de segurança prevalece sobre descrições visuais.

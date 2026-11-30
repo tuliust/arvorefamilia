@@ -14,7 +14,7 @@ Main de referência a21cdef8; aplicação reconciliada localmente em 23/11/2026 
 | ARV-009/010 | Plano de correções e backup | Classificar riscos; backup recuperável antes de escrita |
 | ARV-011/012/021 | Correções, vínculos, privacidade, funções | Revisar e validar em sandbox; não executar ferramentas destrutivas |
 | ARV-013 | Homologação | Typecheck, Vitest, build e E2E; QA autenticado e visual por papel |
-| ARV-014 | Documentação | Estrutura, originais, revisão, links e adoção no repositório |
+| ARV-014 | Documentação | Preparação documental: estrutura, originais, revisão e links na branch; adoção em ARV-015 |
 | ARV-015/016/017 | Main, produção e branches | Revisão, CI, aprovação, rollback e domínios preservados |
 | ARV-018 | Sincronização Windows | Verificar estado após integração, sem apagar trabalho local |
 | ARV-019/020 | Backup definitivo e encerramento | Restauração verificada e critérios de aceite |
@@ -30,6 +30,10 @@ A planilha Orientações, consultada em 29/11/2026, suspende os executores compu
 - Validar Google Calendar API, OAuth consent, redirect e secrets, conectar/callback/sincronizar sem duplicar/desconectar em ambiente controlado.
 - Validar IA, erros controlados e persistência de formatos históricos sem disparar consumo real não autorizado.
 - Revisar RLS, funções SECURITY DEFINER, proteção contra senhas vazadas, índices/FKs e runtimes defensivos por evidência; não agir em massa para zerar avisos.
+
+## Backlog recuperado e decisões de vigência
+
+Revisão dos planos históricos de julho e setembro: preservar melhorias condicionais sem declará-las implementadas nem reabrir itens já resolvidos. Validar em QA as labels de calendário (nomes curtos, casamentos/falecimentos), o modal de pet, a compactação dos grupos, as labels dos atalhos de `/meus-dados` (a baseline ainda contém `Ajustar Meus Vínculos` e `Ajustar Fatos e Arquivos Históricos`), e eventual simplificação do layout. Alterar labels somente após aprovação do produto. O workspace administrativo já aparece na rota de edição de pessoa; validar o comportamento, não recriar. A migration de `person_visibility_settings` existe e foi relatada aplicada; verificar catálogo remoto, não reaplicar automaticamente. Avaliar consumo do catálogo persistido, aba/rascunho, tipos customizados, eventos first_map_access/first_login/onboarding_completed/profile_updated, destinatários e `variable_settings`; tratar diferenças reais como correção apenas após evidência e decisão. Conferir reforço de dados incompletos na revisão e casos de PDF, parentesco e IA no QA especializado. Os itens antigos e o estado histórico permanecem arquivados.
 
 ## Backlog de produto
 

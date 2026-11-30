@@ -18,7 +18,7 @@ Regras:
 - o botão `Ver todos os resultados` deve enviar para `/busca?q=...`;
 - páginas internas como `/curiosidades`, `/forum` e `/calendario-familiar` devem usar o mesmo componente compartilhado de busca do header;
 - no mobile, o dropdown de sugestões deve aparecer acima de headers, toolbars sticky, painéis da árvore, menus e conteúdo da página;
-- em rotas de mapa, busca e notificações devem continuar acima dos painéis da árvore, mas sem alterar os limites do backdrop/blur documentados em `MAPA_FAMILIAR_VIEW.md`.
+- em rotas de mapa, busca e notificações devem continuar acima dos painéis da árvore, mas sem alterar os limites do backdrop/blur documentados em `ARVORE_E_RELACIONAMENTOS.md`.
 
 *Origem: [`docs/funcionalidades/FUNCIONALIDADES_COMPLEMENTARES.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/funcionalidades/FUNCIONALIDADES_COMPLEMENTARES.md).*
 
@@ -316,7 +316,7 @@ Regras:
 - o botão `Baixar` permanece no card da timeline e não deve depender do modal;
 - falha de preview não deve quebrar a página de perfil;
 - arquivos sensíveis continuam dependentes de URL, bucket, RLS/policies e permissões vigentes;
-- se o CDN de PDF.js for substituído por pacote local, atualizar `GUIA_COMPONENTES.md`, `GUIA_IMPLEMENTACOES.md`, `INVENTARIO_TECNICO.md`, `ATTRIBUTIONS.md` e documentação de deploy.
+- se o CDN de PDF.js for substituído por pacote local, atualizar `DESIGN_SYSTEM.md`, `ARQUITETURA_TECNICA.md`, `ATTRIBUTIONS.md` e documentação de deploy.
 
 *Origem: [`docs/funcionalidades/ARQUIVOS_HISTORICOS.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/funcionalidades/ARQUIVOS_HISTORICOS.md).*
 
@@ -625,7 +625,7 @@ Exemplos esperados quando a base de dados contém os vínculos correspondentes:
 
 Na rota `/curiosidades`, a chamada atual de `calculateRelationshipDegree` em `CuriosidadesConnectionSection` usa `includeInactiveSpouses: false`. A frase final ainda passa pelo componente compartilhado `ConnectionDiscoveryPanel` e pelo utilitário de sobrescrita.
 
-Se uma conexão futura depender exclusivamente de vínculo conjugal inativo explícito para ser descoberta, revisar esse parâmetro na implementação e atualizar este documento, `QA_MANUAL.md` e `REGRAS_DE_NAO_REGRESSAO.md`.
+Se uma conexão futura depender exclusivamente de vínculo conjugal inativo explícito para ser descoberta, revisar esse parâmetro na implementação e atualizar este documento, `operacao/QA_MANUAL.md` e `operacao/REGRAS_DE_NAO_REGRESSAO.md`.
 
 *Origem: [`docs/funcionalidades/CURIOSIDADES.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/funcionalidades/CURIOSIDADES.md).*
 
@@ -653,7 +653,7 @@ A página pode apresentar rankings, agrupamentos por local, aniversários, estat
 - Não inventar fatos ausentes no banco.
 - Distinguir dado vazio de dado desconhecido.
 - Não misturar pessoa humana e pet em rankings que exijam semântica humana.
-- Usar badges e cards de forma consistente com `GUIA_UX_LAYOUT.md`.
+- Usar badges e cards de forma consistente com `DESIGN_SYSTEM.md`.
 - Dropdowns que dependem de escolha do usuário devem iniciar neutros, salvo quando o comportamento implementado define pessoa vinculada como contexto inicial.
 - O fluxo `Descubra mais sobre...` deve iniciar com `Selecione` e não pode quebrar sem pessoa selecionada.
 - Badges de status devem manter texto em uma linha.
@@ -690,3 +690,7 @@ Validar:
 - consistência com favoritos, pessoa pública e arquivos históricos quando houver ligação.
 
 *Origem: [`docs/funcionalidades/CURIOSIDADES.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/funcionalidades/CURIOSIDADES.md).*
+
+## Manutenção transversal dos módulos
+
+Fato histórico sem arquivo é válido; tratar eventos sem data completa sem quebrar a renderização. Acesso a anexos privados, MIME types, RLS e bucket são governados por [Storage](operacao/STORAGE_MAINTENANCE.md) e [migrations](operacao/MIGRATIONS_SUPABASE.md). A seção de conexões filtra pets da seleção e inicia com a pessoa vinculada quando disponível; os termos de gênero e afinidade devem respeitar dados conhecidos. Não igualar por inferência os parâmetros de cônjuges inativos do perfil e de Curiosidades: o código de Curiosidades usa `includeInactiveSpouses: false` na baseline; eventual mudança exige decisão de produto. Mudanças nesses módulos refletem [QA](operacao/QA_MANUAL.md) e [não regressão](operacao/REGRAS_DE_NAO_REGRESSAO.md).

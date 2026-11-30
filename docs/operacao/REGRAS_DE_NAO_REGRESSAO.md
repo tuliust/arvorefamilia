@@ -187,4 +187,4 @@ Get-ChildItem -Path .\docs -Recurse -File |
 ## Escopo documental
 
 - Alterações documentais finais devem ficar restritas a `docs/`, salvo quando o ajuste necessário for no `README.md` raiz ou em scripts legados.
-- Alterações funcionais de mapa mobile devem atualizar `MAPA_FAMILIAR_VIEW.md`, `DESIGN_SYSTEM.md`, `DESIGN_SYSTEM.md`, `ARQUITETURA_TECNICA.md`, `operacao/QA_MANUAL.md`, `operacao/REGRAS_DE_NAO_REGRESSAO.md`, `ARQUITETURA_TECNICA.md`, `ROTAS_E_GUARDS.md` e `DECISOES_ARQUITETURAIS.md`.
+- Alterações funcionais de mapa mobile devem atualizar `docs/ARVORE_E_RELACIONAMENTOS.md`, `docs/DESIGN_SYSTEM.md`, `docs/ARQUITETURA_TECNICA.md` e os guias operacionais `docs/operacao/QA_MANUAL.md` e `docs/operacao/REGRAS_DE_NAO_REGRESSAO.md` conforme o impacto, sem duplicar requisitos.

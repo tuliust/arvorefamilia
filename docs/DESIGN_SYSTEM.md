@@ -526,3 +526,15 @@ Contrato de frase:
 - seletores não devem receber pessoas sem ID ou pets.
 
 *Origem: [`docs/GUIA_UX_LAYOUT.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/GUIA_UX_LAYOUT.md).*
+
+## Critérios visuais complementares recuperados da revisão histórica
+
+Os critérios abaixo complementam [Árvore e relacionamentos](ARVORE_E_RELACIONAMENTOS.md); quando houver sobreposição, aquele documento governa o comportamento de mapa e este governa apresentação. Validar em QA, sem tratar requisitos documentados como testes já aprovados.
+
+- Painel `Visualização` abaixo da hierarquia do header; subtítulos compactos `Visão por grupos` e `Por gerações`; títulos de resumo, grupos e exportação coerentes. Exportação desktop com `Salvar Imagem` e `Imprimir` em duas colunas; não reintroduzir `Imagem` e `PDF` como ações primárias. Grupos de tios/primos adaptam largura ao número efetivo de cards; `+`/`−` local só quando necessário.
+- Estado ativo com azul principal, controles inativos uniformes, labels de cards estreitos com espaçamento compacto. A camada global de painel e menus de header deve respeitar os limites de backdrop e navegação inferior do contrato atual; não confundir controle de grupo e controle global. Em linha geracional, cards de gerações com número, contador, estado ativo e CTA dentro da base branca; mudança de geração fecha tray sem trocar rota.
+- Mapa completo abaixo da toolbar compartilhada, preservando pan/pinch e transform do usuário; `Reenquadrar` é ação explícita, sem botão `X` próprio. Conectores não atravessam títulos/badges. Regra de exibição dos nomes e alinhamento dos grupos é definida pelo contrato da árvore.
+- Perspectiva memorial: controles desabilitados têm semântica acessível e estado visual de apoio; não disparam teclado ou escrita. Não acrescentar sufixo visual `— memorial` indevido. Perfis gerenciados permanecem no menu do avatar quando aplicável.
+- Formulário desktop: campo de dia/ano de nascimento compacto; local de falecimento e opção exterior em linha quando houver espaço. Modal de pet em coluna única, sem lista redundante que comprima formulário. A absorção de runtimes defensivos em componentes tipados exige teste de regressão.
+
+Fonte histórica: [guia UX de julho](historico/fontes_originais/branches/71a4c7c2/docs/GUIA_UX_LAYOUT.md). As variantes históricas de layout não substituem o contrato mais recente da baseline.

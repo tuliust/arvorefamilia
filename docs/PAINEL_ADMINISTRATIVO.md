@@ -12,7 +12,7 @@ Blocos agrupados por responsabilidade; fontes versionadas identificadas ao final
 
 A área administrativa de pessoas deve permitir manutenção controlada de cadastros, respeitando validações e evitando inconsistências nos vínculos.
 
-Validações de vínculo conjugal e status inferido estão documentadas em `funcionalidades/STATUS_CONJUGAL.md`.
+Validações de vínculo conjugal e status inferido estão documentadas em `ARVORE_E_RELACIONAMENTOS.md`.
 
 Regras:
 
@@ -132,7 +132,7 @@ Regras atuais:
 
 Rota principal: `/admin/gestao-conteudo-pessoas`.
 
-A página de gestão de conteúdo de pessoas deve lidar de forma defensiva com a ausência da tabela `person_visibility_settings` no ambiente remoto, usando defaults locais para evitar quebra de carregamento. A criação ou aplicação da tabela no Supabase permanece pendência operacional quando o ambiente ainda não tiver a migration correspondente.
+A página de gestão de conteúdo de pessoas deve lidar de forma defensiva com a ausência da tabela `person_visibility_settings` no ambiente remoto, usando defaults locais para evitar quebra de carregamento. A migration `20260625122000_create_person_visibility_settings.sql` está na baseline; a referência de setembro registra aplicação remota. Confirmar estado efetivo antes de intervenção; não recriar ou reaplicar por causa do fallback.
 
 Todos os textos visíveis da página devem preservar acentuação correta em UTF-8, incluindo `Gestão`, `Conteúdo`, `Geração`, `páginas`, `Árvore`, `históricos`, `Calendário`, `Fórum`, `sensíveis`, `automáticos`, `Título` e `básica`.
 
@@ -145,7 +145,7 @@ Rotas principais:
 - `/admin/notificacoes`;
 - `/admin/relacionamentos`.
 
-A documentação canônica detalhada de `/admin/notificacoes` é `funcionalidades/NOTIFICACOES_ADMIN.md`. Este documento mantém apenas o resumo operacional e as regras complementares para evitar duplicidade.
+O contrato detalhado do catálogo e dispatch está em [Integrações e IA](INTEGRACOES_E_IA.md). A existência de tipo/template no catálogo não comprova entrega; manter neste documento somente a experiência administrativa e suas regras complementares.
 
 Regras de notificações:
 
@@ -465,3 +465,7 @@ QA específico:
 - A auditoria detalhada mostra valores textuais retornados pela RPC. Campos JSON extensos, como `draft_payload`, podem aparecer serializados.
 
 *Origem: [`docs/admin-home-configuracoes-publicas.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/admin-home-configuracoes-publicas.md).*
+
+## Evolução administrativa e segurança
+
+A rota de edição administrativa de pessoa usa `AdminPessoaEditWorkspace` na baseline; não tratar o workspace como inexistente. Conferir seus contratos por QA, em vez de abrir nova implementação automaticamente. A administração de vínculo de conta deve distinguir relação genealógica, papel e escopo de edição. Reutilização de formulários deve preservar os guards e o contexto da pessoa ativa. Consultar [perfis](PERFIS_E_VINCULOS.md) e [segurança](SEGURANCA_E_PRIVACIDADE.md). Não executar reset de perfil, publicação real ou alterações em Storage durante validação documental.

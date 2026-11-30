@@ -102,7 +102,7 @@ A aplicação trabalha com textos curtos associados à pessoa:
 - `minibio`;
 - `curiosidades`.
 
-Quando gerados por IA, os textos devem ser curtos, revisáveis e compatíveis com exibição em cards, perfil público e telas internas.
+Quando gerados por IA, os textos devem ser curtos, revisáveis e compatíveis com exibição em cards, apresentação do perfil na área familiar autenticada e telas internas.
 
 Esses campos não são obrigatórios. O usuário pode:
 
@@ -446,3 +446,7 @@ Quando o usuário logado for responsável por outros perfis, o modal de responsa
 - Confirmar que o modal não aparece quando não há perfis sob responsabilidade.
 
 *Origem: [`docs/funcionalidades/REVISAO_DADOS.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/funcionalidades/REVISAO_DADOS.md).*
+
+## Fronteira de identidade e conclusão do onboarding
+
+A confirmação da conta, o vínculo usuário–pessoa e o direito de editar são operações distintas. `/revisao-dados` apresenta solicitações de vínculo pendentes como pendências de aprovação, não como mudanças definitivas; o destino preferencial depois da confirmação é `/mapa-familiar`. `Pular Tudo` leva à tela final do perfil/textos sem exigir característica, e `Voltar ao questionário` permite retomada. A falha de leitura do badge não deve bloquear a página. A regra de proteção de dados e autorização efetiva é definida em [segurança](SEGURANCA_E_PRIVACIDADE.md); qualquer revisão de minimização de IDs deve seguir [migrations](operacao/MIGRATIONS_SUPABASE.md) e QA por papel.

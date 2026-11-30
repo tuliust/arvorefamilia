@@ -19,4 +19,4 @@ O manifesto registra também as 28 versões exclusivas adicionais copiadas em fo
 
 ## Integridade SHA-256
 
-[Manifesto SHA-256](MANIFESTO_SHA256.txt) contém 56 arquivos cujos bytes retornados e tamanhos coincidem com a árvore. A exceção OAuth é descrita na [auditoria](../../AUDITORIA_E_MAPA.md); não confundir hash calculado de retorno divergente com hash certificado. O manifesto Git cobre as 57 cópias. Verificação local futura, a partir de docs/historico, com sha256sum -c MANIFESTO_SHA256.txt (ou Get-FileHash no PowerShell).
+[Manifesto SHA-256](MANIFESTO_SHA256.txt) contém as 57 versões originais arquivadas. Todos os tamanhos conferidos com a árvore Git. O arquivo histórico OAUTH_GOOGLE.md é codificado em bytes compatíveis com Latin-1; o conector retornou sua representação UTF-8. A reconstrução dos 5.781 bytes originais reproduziu o SHA-1 do objeto Git (cabeçalho blob + bytes) e o mesmo SHA-256 no original e na cópia. Não converter a codificação de originais históricos. O manifesto Git cobre as mesmas 57 cópias. Verificação local futura, a partir de docs/historico, com sha256sum -c MANIFESTO_SHA256.txt (ou Get-FileHash no PowerShell).

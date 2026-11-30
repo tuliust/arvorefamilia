@@ -61,7 +61,7 @@ Regras:
 - a pergunta só deve ser enviada quando houver contexto familiar carregado e texto preenchido;
 - a resposta deve usar o contexto estruturado da árvore, sem inventar dados ausentes.
 
-O contrato técnico de IA permanece centralizado em `MINI_BIO_CURIOSIDADES_IA.md` e em `api/ai.ts`.
+O contrato técnico de IA está nas seções seguintes e no código de `api/ai.ts`.
 
 *Origem: [`docs/funcionalidades/CURIOSIDADES.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/funcionalidades/CURIOSIDADES.md).*
 
@@ -180,7 +180,7 @@ A mini bio deve:
 
 - resumir a pessoa em linguagem natural;
 - evitar extrapolações sem base nos dados existentes;
-- ser adequada para perfil público e telas internas;
+- ser adequada para apresentação na área familiar autenticada e telas internas;
 - manter tom respeitoso e familiar;
 - respeitar limite de 500 caracteres quando gerada por IA;
 - poder permanecer vazia sem bloquear o onboarding.
@@ -197,7 +197,7 @@ As curiosidades individuais devem:
 - respeitar limite de 500 caracteres quando geradas por IA;
 - poder permanecer vazias sem bloquear o onboarding.
 
-A página `/curiosidades` continua documentada em `funcionalidades/CURIOSIDADES.md`.
+A página `/curiosidades` continua documentada em `FUNCIONALIDADES_E_MODULOS.md`.
 
 *Origem: [`docs/funcionalidades/MINI_BIO_CURIOSIDADES_IA.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/funcionalidades/MINI_BIO_CURIOSIDADES_IA.md).*
 
@@ -762,3 +762,7 @@ Atualize quando houver:
 - novo troubleshooting recorrente.
 
 *Origem: [`docs/operacao/OAUTH_GOOGLE.md`](https://github.com/tuliust/arvorefamilia/blob/a21cdef8e2be06a36135fdae0686a90f54d8d0b3/docs/operacao/OAUTH_GOOGLE.md).*
+
+## Regras de manutenção e fontes de verdade
+
+IA auxilia redação, não constitui fonte de verdade genealógica. Questionário, Mini Bio e Curiosidades individuais são opcionais; a geração deve usar exclusivamente a pessoa ativa editável em perfil gerenciado, nunca misturar dados do responsável. Preservar o limite documentado de 500 caracteres dos textos gerados por IA, permitir revisão e fallback. A persistência do catálogo administrativo não implica que dispatch, destinatários ou `variable_settings` sejam consumidos por todos os gatilhos; validar cada evento e renderização isoladamente, sem envio real. Alterações de prompt/payload/RLS atualizam este documento, [perfis](PERFIS_E_VINCULOS.md), [migrations](operacao/MIGRATIONS_SUPABASE.md) quando cabível e [QA](operacao/QA_MANUAL.md).

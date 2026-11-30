@@ -222,6 +222,16 @@ Condilênia Souza é avó de Heitor Tsangaropulos.
 4. Adicionar/rodar teste automatizado.
 5. Validar em produção.
 
+## Badges de `/meus-vinculos` incorretos
+
+Sintoma: pessoa com vínculo de conta aparece como pré-cadastrada ou pessoa sem vínculo aparece como cadastrada. Verificar a migration `20260701090000_allow_member_link_status_lookup.sql`, o estado do ambiente e RLS de `user_person_links`; validar em ambiente isolado com fixtures de vínculo existente e ausente, inclusive falha de leitura. Não ampliar policy para corrigir exibição. Avaliar minimização de retorno conforme [segurança](../SEGURANCA_E_PRIVACIDADE.md), sem expor identificadores desnecessários.
+
+## Curiosidades não carrega
+
+Sintoma: falha em seleção de pessoa, RPC de badges ou carregamento do questionário. Conferir o fallback documentado de `get_person_profile_selected_badges`, disponibilidade da RPC e itens Radix com identificador válido; estado inicial neutro quando houver escolha manual. Validar fallback e ausência de tela branca em QA isolado, sem executar migrations ou alterações de dados reais. Ver [módulos](../FUNCIONALIDADES_E_MODULOS.md).
+
+Procedimentos recuperados do [guia histórico de troubleshooting](../historico/fontes_originais/branches/71a4c7c2/docs/GUIA_CORRECAO_ERROS.md); comportamento efetivo ainda exige teste no ambiente autorizado.
+
 ## IA indisponível
 
 ### Sintoma
