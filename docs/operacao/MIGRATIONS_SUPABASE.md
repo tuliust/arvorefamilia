@@ -2,7 +2,7 @@
 
 > Última revisão: 2026-09-27
 > Escopo: fontes SQL, RLS, RPCs, Edge Functions e orientação de validação do Supabase na branch `main`.
-> Status: canônico.
+> Status: referência operacional especializada; revisão documental 29/11/2026. Procedimentos sensíveis dependem dos gates do projeto.
 
 ## Estado versionado
 
@@ -31,8 +31,8 @@ A branch atual possui diretório versionado `supabase/migrations`. As fontes SQL
 - Não copiar SQL legado para produção sem adaptar ao estado atual do banco.
 - Sempre validar RLS depois de criar ou alterar tabela.
 - Manter migrations numeradas em `supabase/migrations` quando houver alteração de schema, RLS, policy, view ou RPC.
-- Timestamps de migrations devem ser únicos.
-- Arquivos SQL devem permanecer em UTF-8 sem BOM.
+- Timestamps de migrations devem ser únicos; versões duplicadas comprometem o registro em `supabase_migrations.schema_migrations`.
+- Arquivos SQL devem permanecer em UTF-8 sem BOM; erro de sintaxe no primeiro caractere pode indicar BOM invisível.
 - Status conjugal permanece inferido pelos campos existentes; não criar migration de `status_conjugal` sem decisão explícita de schema.
 - Vínculos de responsáveis pessoa-a-pessoa devem usar `person_responsible_links`.
 - Catálogo administrativo de notificações deve usar `admin_notification_catalogs`.
@@ -227,9 +227,9 @@ Validações:
 7. Confirmar RPCs de `/admin/home` quando configuração pública ou auditoria visual estiverem em validação.
 8. Confirmar `current_user_has_person_link()` e a policy de leitura de status de vínculos.
 9. Quando houver mudanças em notificações administrativas, confirmar tabelas e `variable_settings`.
-10. Rodar `npx supabase db push` antes do build quando houver migration nova.
+10. Só executar `npx supabase db push` após revisão da migration, backup, teste isolado, conferência do projeto correto e autorização de publicação. Nunca reaplicar migrations históricas por contagem.
 11. Rodar `supabase functions deploy <nome>` quando houver mudança em Edge Function.
-12. Rodar a aplicação e validar as rotas documentadas em `QA_MANUAL.md`.
+12. Rodar a aplicação e validar as rotas documentadas em `operacao/QA_MANUAL.md`.
 
 
 ## Advisors pós-QA — 2026-09-27

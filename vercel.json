@@ -49,6 +49,8 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "docs/consolidacao-projetos-2027-2026-11-29": false,
+      "main": false,
       "fix/projetos2027-implementacao-2026-11-30": false
     }
   }

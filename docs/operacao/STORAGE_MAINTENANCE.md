@@ -2,7 +2,7 @@
 
 > Última revisão: 2026-09-27
 > Escopo: buckets, arquivos históricos, preview de PDF, limpeza de órfãos e QA de Storage.
-> Status: canônico.
+> Status: referência operacional especializada; revisão documental 29/11/2026. Procedimentos sensíveis dependem dos gates do projeto.
 
 ## Buckets
 
