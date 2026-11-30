@@ -46,3 +46,7 @@ Revisão documental: 29/11/2026. Baseline da aplicação a21cdef8e2be06a36135fda
 ## Encerramento de uma frente
 
 > Conferir diff, SHA, resultados efetivos e limites dos testes. Atualizar os documentos temáticos responsáveis e o roadmap quando necessário, preservar decisões superadas no histórico, registrar os IDs pertinentes no controle operacional. Separar preparação documental, integração, publicação e homologação. Informar próxima ação; não criar novo guia mestre por rodada.
+
+## Integração documental sem publicação — 30/11/2026
+
+A regra temporária `git.deploymentEnabled.main: false` em `vercel.json` destina-se exclusivamente a permitir a adoção dos documentos na main sem deployment automático. Não modifica o aplicativo publicado nem autoriza desativar proteções, alterar dados ou efetuar release. Antes da próxima publicação técnica autorizada, após reconciliação, build, QA e rollback, remover apenas a entrada `main: false` em revisão explícita; preservar outras regras. A publicação técnica não é parte do aceite documental. Conferir estado efetivo da Vercel por SHA e registrar evidência.
