@@ -11,3 +11,8 @@ Acervo de referência, não instrução vigente. Os arquivos anteriores são pre
 - [Revisão mobile de julho](REVISAO_DOCUMENTACAO_MAPA_MOBILE_20260701.md)
 
 Referências adicionais preservadas por commit: [continuidade de novembro](https://github.com/tuliust/arvorefamilia/blob/35f856e33c6b18430a37099e30cfb5b533625d40/docs/STATUS_E_CONTINUIDADE.md) e [checklist histórico](https://github.com/tuliust/arvorefamilia/blob/35f856e33c6b18430a37099e30cfb5b533625d40/docs/CHECKLIST_PROJETOS_2027_2026-11-24.md).
+
+
+## Versões de branches anteriores
+
+O manifesto registra também as 28 versões exclusivas adicionais copiadas em fontes_originais/branches/<sha-curto>/, preservando o blob original. Consultar as refs e caminhos no manifesto e no mapa de auditoria. São fontes históricas, não instruções vigentes.

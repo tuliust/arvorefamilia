@@ -38,7 +38,7 @@
 
 ## Preservação e escopo
 
-29 versões originais copiadas por referência de blob, sem alteração de bytes. [Manifesto](docs/historico/MANIFESTO_GIT_BLOBS.tsv). SHA é hash do objeto Git, não SHA-256 do arquivo. Relatórios históricos e atribuições já existentes permanecem no local; fontes de importação em src e templates/workflows não foram movidos para evitar afetar implementação. Versões adicionais em branches históricas permanecem recuperáveis pelo Git; [histórico](docs/historico/README.md). Nenhum dado real ou segredo novo foi incluído de fontes privadas. Arquivos do GitHub não constituem backup de banco/Auth/Storage.
+57 versões originais copiadas por referência de blob, sem alteração de bytes. [Manifesto](docs/historico/MANIFESTO_GIT_BLOBS.tsv). SHA é hash do objeto Git, não SHA-256 do arquivo. Relatórios históricos e atribuições já existentes permanecem no local; fontes de importação em src e templates/workflows não foram movidos para evitar afetar implementação. As 28 versões adicionais identificadas nas branches históricas foram preservadas também em fontes_originais/branches por blob; [histórico](docs/historico/README.md). Nenhum dado real ou segredo novo foi incluído de fontes privadas. Arquivos do GitHub não constituem backup de banco/Auth/Storage.
 
 ## Decisões editoriais
 
@@ -46,3 +46,17 @@
 - Separar requisitos genealógicos, autorização, design, perfis, integrações e administração. Substituir índices concorrentes por um índice principal.
 - Não tratar a configuração histórica como verificação atual. Não executar deploy, migrations, testes de escrita ou exclusão de branches para reorganizar docs.
 - Antes de adoção: conferir cobertura semântica e fontes adicionais no Drive, vínculos com código, referências, CI e gatilhos Vercel. Main permanece intocada nesta etapa.
+
+## Ampliação do inventário histórico e validação estrutural
+
+Foram confrontadas as árvores Markdown das 11 branches remotas distintas da main e da branch de reorganização. Identificaram-se 28 blobs exclusivos de versões anteriores, além dos 36 documentos da main de referência. Os 28 foram copiados integralmente ao acervo por hash de blob (sem reescrever conteúdo); as cinco refs de origem abaixo cobrem essas versões. Não se deduz vigência por existência em branch anterior. A comparação semântica das versões antigas e a análise de fontes internas do Drive permanecem pendentes. Em particular, as versões de manutenção de Storage documentam estados históricos que não devem substituir a configuração atual.
+
+| Fonte | Versões exclusivas preservadas |
+|---|---|
+| [chore/fase-1-estabilizacao-seguranca](https://github.com/tuliust/arvorefamilia/tree/5e981bbdb5c6cd64155f37a2c8e2bfcfdcb40683) | 4 |
+| [chore/operational-consistency-20260927](https://github.com/tuliust/arvorefamilia/tree/4cadff01db749eb48147105a9b0054a57867385c) | 1 |
+| [chore/qa-backlog-20260927](https://github.com/tuliust/arvorefamilia/tree/21a05f61effb8f590638626832a560e9eb508475) | 1 |
+| [docs/continuidade-2026](https://github.com/tuliust/arvorefamilia/tree/35f856e33c6b18430a37099e30cfb5b533625d40) | 2 |
+| [fix/meus-dados-ai-profile-finish](https://github.com/tuliust/arvorefamilia/tree/71a4c7c2f91d237c28e11346a92f6753519880aa) | 20 |
+
+Verificação estrutural do primeiro commit: 125 links relativos nos 25 Markdown ativos/índices novos e mantidos, nenhum destino ausente (não valida âncoras ou URLs externas). Diff da main limitado a documentação, sem alteração funcional. Pasta de backup no Drive inventariada no nível raiz; contém backups e evidências, sem novos guias soltos identificados nesse nível; conteúdo de compactados não revisado. Main e produção permanecem no SHA de referência; não confundir branch documental com adoção definitiva.
