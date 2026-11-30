@@ -1,6 +1,6 @@
 # Roadmap — ARVOREFAMILIA
 
-**Atualização editorial: 29/11/2026.** Este documento não substitui o checklist vivo PROJETOS 2027, nem encerra ações por inferência. Consulte os IDs ARV na planilha oficial.
+**Atualização editorial: 30/11/2026.** Este documento não substitui o checklist vivo PROJETOS 2027, nem encerra ações por inferência. Consulte os IDs ARV na planilha oficial.
 
 ## Baseline e restrições
 
@@ -14,14 +14,14 @@ Main de referência a21cdef8; aplicação reconciliada localmente em 23/11/2026 
 | ARV-009/010 | Plano de correções e backup | Classificar riscos; backup recuperável antes de escrita |
 | ARV-011/012/021 | Correções, vínculos, privacidade, funções | Revisar e validar em sandbox; não executar ferramentas destrutivas |
 | ARV-013 | Homologação | Typecheck, Vitest, build e E2E; QA autenticado e visual por papel |
-| ARV-014 | Documentação | Preparação documental: estrutura, originais, revisão e links na branch; adoção em ARV-015 |
+| ARV-014 | Documentação | Preparação concluída e estrutura documental adotada via PR #55; revisão complementar em andamento; ARV-015 abrange integração técnica global |
 | ARV-015/016/017 | Main, produção e branches | Revisão, CI, aprovação, rollback e domínios preservados |
 | ARV-018 | Sincronização Windows | Verificar estado após integração, sem apagar trabalho local |
 | ARV-019/020 | Backup definitivo e encerramento | Restauração verificada e critérios de aceite |
 
 ## Restrição de execução vigente
 
-A planilha Orientações, consultada em 29/11/2026, suspende os executores computacionais e Actions; não reativar, executar deploy, migrations/repair ou testes sobre dados reais. ARV-015 depende de ARV-010, 011, 012, 013 e 014; ARV-016 depende da homologação e integração; ARV-017 depende de produção validada. Documentação organizada não encerra riscos, testes ou backups.
+Na frente documental priorizada em 30/11/2026, não acionar CI, deploy, migrations/repair ou testes sobre dados reais. Usar conectores e VS Code manual conforme necessidade; consultar governança vigente antes de retomar a execução técnica. ARV-015 depende de ARV-010, 011, 012, 013 e 014; ARV-016 depende da homologação e integração; ARV-017 depende de produção validada. Documentação organizada não encerra riscos, testes ou backups.
 
 ## Pendências funcionais
 

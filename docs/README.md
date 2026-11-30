@@ -1,8 +1,8 @@
 # Documentação canônica — Árvore Família
 
-Revisão documental: 29/11/2026. Baseline da aplicação a21cdef8e2be06a36135fdae0686a90f54d8d0b3. Esta estrutura substitui os guias ativos anteriores nesta branch de revisão; somente a adoção na main torna esta estrutura a referência principal. O histórico não constitui instrução vigente. Os contratos reunidos refletem fontes versionadas e confrontos parciais com código; não certificam todos os fluxos nem segurança de produção.
+Revisão documental: 29/11/2026. Baseline da aplicação a21cdef8e2be06a36135fdae0686a90f54d8d0b3. A estrutura temática foi adotada na main pelo [merge documental #55](https://github.com/tuliust/arvorefamilia/pull/55), confirmado no commit c30d446814481db346a302a99899bb4aa72e410a em 30/11/2026. Esta revisão complementar não constitui nova homologação. O histórico não constitui instrução vigente. Os contratos reunidos refletem fontes versionadas e confrontos parciais com código; não certificam todos os fluxos nem segurança de produção.
 
-**Governança vigente em 29/11/2026:** execução somente por conectores; não acionar GitHub Actions, deploy, migrations/repair, reativação de executores ou testes com dados reais. Comandos operacionais deste documento são referências para futura execução autorizada, não ordens para executar agora.
+**Governança da frente documental — 30/11/2026:** priorizar documentação antes da execução técnica ordinária. Usar conectores e VS Code manual quando necessário, sem depender de Codex. Não acionar CI, deploy, migrations/repair ou testes com dados reais para fins documentais. Comandos operacionais são referências para intervenções autorizadas, não ordens de execução. Conferir a governança vigente e os gates aplicáveis antes de qualquer publicação.
 
 ## Índice por responsabilidade
 
@@ -38,3 +38,11 @@ Revisão documental: 29/11/2026. Baseline da aplicação a21cdef8e2be06a36135fda
 4. Não reexecutar migrations, seeds, repair, resets, operações administrativas destrutivas, disparos, OAuth/IA real ou deploy sem gates e autorização pertinente. Nunca incluir dados pessoais, dumps ou segredos em documentação pública.
 5. Registrar alteração, testes, risco, backup/rollback e ID operacional. Atualizar o documento canônico existente e referências cruzadas; não criar novo guia mestre por rodada. Preservar decisões substituídas no histórico; não apagar fontes sem verificar cobertura.
 6. Antes de encerrar, verificar referências, diff, testes pertinentes e planilha. Concluir ARV-014 quando a preparação documental estiver atualizada e o histórico preservado conforme critério oficial; registrar cobertura e limites. A adoção na main é ARV-015, sujeita aos seus próprios gates, e não deve ser confundida com conclusão da preparação. [Roadmap](ROADMAP.md) não substitui planilha.
+
+## Abertura de uma frente
+
+> Frente: [objetivo]. Identificar SHA e ambiente de ArvoreFamilia, consultar este índice, contratos pertinentes e evidências. Delimitar requisitos, implementação observada, divergências, riscos e critérios de aceite. Não confundir este sistema familiar com a landing Sua Família. Preservar dados familiares, privacidade, decisões aprovadas e referências de domínio.
+
+## Encerramento de uma frente
+
+> Conferir diff, SHA, resultados efetivos e limites dos testes. Atualizar os documentos temáticos responsáveis e o roadmap quando necessário, preservar decisões superadas no histórico, registrar os IDs pertinentes no controle operacional. Separar preparação documental, integração, publicação e homologação. Informar próxima ação; não criar novo guia mestre por rodada.

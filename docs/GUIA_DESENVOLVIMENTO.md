@@ -6,7 +6,7 @@ Revisão documental: 29/11/2026. Trabalhar somente no repositório e Supabase or
 
 A fotografia de continuidade de 23/11/2026 registra main/local/Vercel no SHA a21cdef8; o responsável confirmou acesso local com banco real. Projeto Supabase arvorefamilia, ref jimymkzejbhuseozunxl, região sa-east-1, URL https://jimymkzejbhuseozunxl.supabase.co; selecionar a organização correta. Vercel arvorefamilia, produção familiasouzabarros.com.br. A configuração e a execução atuais exigem verificação própria. [Fotografia preservada](historico/fontes_originais/branches/35f856e3/docs/STATUS_E_CONTINUIDADE.md).
 
-**Governança vigente em 29/11/2026:** execução somente por conectores; não acionar GitHub Actions, deploy, migrations/repair, reativação de executores ou testes com dados reais. Comandos operacionais deste documento são referências para futura execução autorizada, não ordens para executar agora.
+**Governança da frente documental — 30/11/2026:** priorizar documentação antes da execução técnica ordinária. Usar conectores e VS Code manual quando necessário, sem depender de Codex. Não acionar CI, deploy, migrations/repair ou testes com dados reais para fins documentais. Comandos operacionais são referências para intervenções autorizadas, não ordens de execução. Conferir a governança vigente e os gates aplicáveis antes de qualquer publicação.
 
 
 ```powershell
