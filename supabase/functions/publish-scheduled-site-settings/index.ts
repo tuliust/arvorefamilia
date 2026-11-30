@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
@@ -22,11 +23,15 @@ Deno.serve(async (request) => {
     return jsonResponse({ error: 'Supabase service credentials are not configured.' }, 500);
   }
 
-  if (CRON_SECRET) {
-    const receivedSecret = request.headers.get('x-cron-secret') ?? '';
-    if (receivedSecret !== CRON_SECRET) {
-      return jsonResponse({ error: 'Unauthorized' }, 401);
-    }
+  // Fail closed if the scheduler secret is absent or blank.
+  if (!CRON_SECRET || CRON_SECRET.trim().length === 0) {
+    return jsonResponse({ error: 'Scheduler authentication is not configured.' }, 503);
+  }
+  const receivedSecret = request.headers.get('x-cron-secret') ?? '';
+  const expectedBytes = new TextEncoder().encode(CRON_SECRET);
+  const receivedBytes = new TextEncoder().encode(receivedSecret);
+  if (receivedBytes.length !== expectedBytes.length || !timingSafeEqual(receivedBytes, expectedBytes)) {
+    return jsonResponse({ error: 'Unauthorized' }, 401);
   }
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
