@@ -2,7 +2,7 @@
 
 > Última revisão: 2026-07-04
 > Escopo: checklist operacional de validação, publicação, Supabase Functions e QA pós-deploy.
-> Status: canônico.
+> Status: referência operacional especializada; revisão documental 29/11/2026. Procedimentos sensíveis dependem dos gates do projeto.
 
 ## Objetivo
 
@@ -43,39 +43,7 @@ Observação: `npm test` pode funcionar em alguns ambientes, mas o script versio
 
 ## Publicação do frontend
 
-1. Confirmar branch correta.
-2. Confirmar que a `main` está atualizada.
-3. Executar validações locais.
-4. Fazer commit com mensagem objetiva.
-5. Fazer push.
-6. Conferir deploy na plataforma configurada.
-7. Executar QA manual mínimo.
-
-### Comandos padrão
-
-```bash
-git pull origin main
-git status --short
-npm run typecheck
-npm run build
-npm run test
-git add docs
-git commit -m "docs: atualiza documentacao operacional e contratos recentes"
-git push origin main
-```
-
-PowerShell:
-
-```powershell
-git pull origin main
-git status --short
-npm run typecheck
-npm run build
-npm run test
-git add docs
-git commit -m "docs: atualiza documentacao operacional e contratos recentes"
-git push origin main
-```
+A publicação é uma etapa independente da edição de documentação. Confirmar branch, SHA, configuração, CI, backup/rollback e aprovação do responsável antes de merge/push de produção. A main pode disparar deploy Vercel mesmo se só houver Markdown. Não executar pull/push automaticamente. Em Windows, iniciar por git status --short --branch, git fetch origin e git rev-list --left-right --count main...origin/main; preservar alterações locais. Usar PR revisado e validar o deployment antes de homologação.
 
 ## Publicação de Supabase Edge Functions
 
@@ -140,10 +108,10 @@ Detalhes ficam em `docs/operacao/MIGRATIONS_SUPABASE.md`.
 
 Detalhes específicos ficam em:
 
-- `operacao/OAUTH_GOOGLE.md`;
+- `INTEGRACOES_E_IA.md`;
 - `operacao/STORAGE_MAINTENANCE.md`;
 - `operacao/MIGRATIONS_SUPABASE.md`;
-- `GUIA_CORRECAO_ERROS.md`.
+- `operacao/GUIA_CORRECAO_ERROS.md`.
 
 ## QA mínimo pós-deploy
 
@@ -187,22 +155,7 @@ Validar em uma página de pessoa com anexo PDF histórico:
 
 ## QA específico pós-deploy: parentesco
 
-Validar no perfil de Condilênia:
-
-```txt
-Caio Souza/Caio Cavalcanti Souza
-Adalberto Bezerra Neto
-Absalon Limeira de Souza Neto
-Heitor de Albuquerque Tsangaropulos
-```
-
-Resultado esperado:
-
-- não cair no fallback genérico `Há uma ligação familiar entre...`;
-- usar `sobrinho/sobrinha`, `cônjuge`, `foi casado/casada` quando aplicável;
-- usar `avó` para Condilênia em relação a Heitor.
-
-Validar também em `/curiosidades`, seção `Qual a minha conexão com alguém?`.
+Usar fixtures sintéticas representando os casos de sobrinho/sobrinha, cônjuge atual/anterior e avó/avô, preservando o contrato de frases, evitando o fallback genérico quando há padrão conhecido. Conferir também Curiosidades e os casos históricos no acervo (sem replicar nomes de pessoas em guias ativos).
 
 ## QA específico pós-deploy: conteúdos automáticos
 
@@ -231,7 +184,7 @@ Em `/admin/gestao-conteudo-pessoas`:
 | Página 404 ao recarregar rota interna | Conferir fallback SPA da hospedagem. |
 | Erro de autenticação | Conferir configuração do provedor e callback. |
 | Falha em upload ou leitura de arquivos | Conferir buckets, policies e `STORAGE_MAINTENANCE.md`. |
-| PDF não aparece no modal | Conferir fetch do arquivo, CORS, PDF.js/CDN e `GUIA_CORRECAO_ERROS.md`. |
+| PDF não aparece no modal | Conferir fetch do arquivo, CORS, PDF.js/CDN e `operacao/GUIA_CORRECAO_ERROS.md`. |
 | Erro `X-Frame-Options` | Confirmar que não foi reintroduzido Google Viewer/iframe externo. |
 | Erro em IA | Conferir Edge Function, `OPENAI_API_KEY`, logs do Supabase e limites de payload. |
 | Tela protegida inacessível | Conferir guards, sessão e perfil do usuário. |

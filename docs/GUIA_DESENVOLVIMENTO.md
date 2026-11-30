@@ -1,0 +1,39 @@
+# Guia de desenvolvimento e operação
+
+Revisão documental: 29/11/2026. Trabalhar somente no repositório e Supabase originais. Baseline da aplicação a21cdef8. A reconciliação local anterior não equivale a homologação completa. Não alterar ambientes para produzir documentação.
+
+## Identificação e retomada segura
+
+A fotografia de continuidade de 23/11/2026 registra main/local/Vercel no SHA a21cdef8; o responsável confirmou acesso local com banco real. Projeto Supabase arvorefamilia, ref jimymkzejbhuseozunxl, região sa-east-1, URL https://jimymkzejbhuseozunxl.supabase.co; selecionar a organização correta. Vercel arvorefamilia, produção familiasouzabarros.com.br. A configuração e a execução atuais exigem verificação própria. [Fotografia preservada](historico/fontes_originais/branches/35f856e3/docs/STATUS_E_CONTINUIDADE.md).
+
+**Governança vigente em 29/11/2026:** execução somente por conectores; não acionar GitHub Actions, deploy, migrations/repair, reativação de executores ou testes com dados reais. Comandos operacionais deste documento são referências para futura execução autorizada, não ordens para executar agora.
+
+
+```powershell
+cd C:\Users\Tulius\Documents\github\arvorefamilia
+git status --short --branch
+git fetch origin
+git branch -vv
+git rev-list --left-right --count main...origin/main
+```
+
+0 0 indica alinhamento; demais casos exigem revisão. Não usar reset --hard, clean ou pull indiscriminado. Preservar .env.local e arquivos não rastreados. Confirmar Node/npm e projeto Supabase; não revelar chaves. Instalar npm.cmd ci; iniciar npm.cmd run dev. CI versionado usa Node 22; Vercel consultada usa Node 24.x. Conferir compatibilidade antes de atualizar runtime.
+
+## Testes
+
+```powershell
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+npm.cmd run test:e2e
+```
+
+Realizar QA manual por papel em ambiente isolado; não escrever dados reais ou disparar integração sem autorização. Build e smoke não comprovam autorização/privacidade. [QA](operacao/QA_MANUAL.md), [não regressão](operacao/REGRAS_DE_NAO_REGRESSAO.md), [diagnóstico](operacao/GUIA_CORRECAO_ERROS.md).
+
+## Alterações e publicação
+
+Verificar SHA e branch, mudança mínima, git diff --check, testes, backup e rollback. CI é acionado por push/PR na main; Vercel pode gerar previews em branches. Não abrir PR ou mesclar sem avaliar gatilhos e autorização. Não excluir branches vinculadas a domínios; a referência de novo.familiasouzabarros.com.br precisa ser preservada/reconciliada. Conferir publicação por SHA e ambiente. [Deploy](operacao/DEPLOY.md), [migrations](operacao/MIGRATIONS_SUPABASE.md). Nenhum deploy de Edge Function ou db push apenas por atualização documental.
+
+## Backup e continuidade
+
+Git/histórico, banco, Auth, Storage e configuração são artefatos distintos; armazenar em destino privado, criptografar dados pessoais, verificar checksums e restauração isolada. Não confundir inventário com backup. Registrar ID, data, commit, escopo, evidência, risco e rollback no controle oficial. Atualizar documento responsável e [roadmap](ROADMAP.md), não recriar contexto mestre por rodada.
