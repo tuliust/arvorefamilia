@@ -2,7 +2,7 @@
 
 > Última revisão: 2026-09-27
 > Escopo: fontes SQL, RLS, RPCs, Edge Functions e orientação de validação do Supabase na branch `main`.
-> Status: canônico.
+> Status: referência operacional especializada; revisão documental 29/11/2026. Procedimentos sensíveis dependem dos gates do projeto.
 
 ## Estado versionado
 
@@ -227,9 +227,9 @@ Validações:
 7. Confirmar RPCs de `/admin/home` quando configuração pública ou auditoria visual estiverem em validação.
 8. Confirmar `current_user_has_person_link()` e a policy de leitura de status de vínculos.
 9. Quando houver mudanças em notificações administrativas, confirmar tabelas e `variable_settings`.
-10. Rodar `npx supabase db push` antes do build quando houver migration nova.
+10. Só executar `npx supabase db push` após revisão da migration, backup, teste isolado, conferência do projeto correto e autorização de publicação. Nunca reaplicar migrations históricas por contagem.
 11. Rodar `supabase functions deploy <nome>` quando houver mudança em Edge Function.
-12. Rodar a aplicação e validar as rotas documentadas em `QA_MANUAL.md`.
+12. Rodar a aplicação e validar as rotas documentadas em `operacao/QA_MANUAL.md`.
 
 
 ## Advisors pós-QA — 2026-09-27
