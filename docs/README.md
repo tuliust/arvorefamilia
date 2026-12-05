@@ -1,5 +1,7 @@
 # Documentação canônica — Árvore Família
 
+> **Ciclo reduzido — 05/12/2026.** Para execução atual, consultar o [checkpoint no README](../README.md#ciclo-reduzido-projetos-2027--checkpoint-05122026) e o [plano central vigente](https://github.com/tuliust/projetos2027-automation/blob/main/RETOMADA.md). As revisões, baselines e roadmaps abaixo permanecem referências históricas e temáticas; não são ordens para retomar escopo ampliado. Candidato de segurança auditado no lockfile, com validação Windows e aceite pendentes. Sem alterações de banco ou produção nesta rodada.
+
 Revisão documental: 29/11/2026. Baseline da aplicação a21cdef8e2be06a36135fdae0686a90f54d8d0b3. A estrutura temática foi adotada na main pelo [merge documental #55](https://github.com/tuliust/arvorefamilia/pull/55), confirmado no commit c30d446814481db346a302a99899bb4aa72e410a em 30/11/2026. Esta revisão complementar não constitui nova homologação. O histórico não constitui instrução vigente. Os contratos reunidos refletem fontes versionadas e confrontos parciais com código; não certificam todos os fluxos nem segurança de produção.
 
 **Governança da frente documental — 30/11/2026:** priorizar documentação antes da execução técnica ordinária. Usar conectores e VS Code manual quando necessário, sem depender de Codex. Não acionar CI, deploy, migrations/repair ou testes com dados reais para fins documentais. Comandos operacionais são referências para intervenções autorizadas, não ordens de execução. Conferir a governança vigente e os gates aplicáveis antes de qualquer publicação.
