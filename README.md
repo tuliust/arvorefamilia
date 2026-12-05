@@ -40,3 +40,7 @@ npm.cmd run test:e2e
 ```
 
 Não fazer push/merge na main automaticamente: pode disparar publicação. Não executar migrations ou funções por conveniência. Consultar [deploy](docs/operacao/DEPLOY.md), [QA](docs/operacao/QA_MANUAL.md) e [atribuições](docs/ATTRIBUTIONS.md). Alterações documentais não constituem homologação do aplicativo.
+
+## Ciclo reduzido PROJETOS 2027 — checkpoint 05/12/2026
+
+Referência operacional: [RETOMADA](https://github.com/tuliust/projetos2027-automation/blob/main/RETOMADA.md). Esta branch contém estabilização seletiva; a main e produção não foram atualizadas. Evidência local anterior: 58/58 testes, typecheck e build aprovados; audit produção 0/completo 1. Candidato final: override escopado de tar 8.1.3 no Tailwind oxide, lockfile resolvido e audit completo zero em sandbox (sem scripts). Revalidar npm ci, auditorias, typecheck, test e build no Windows; sem .env.local de produção. Mudança maior de tar exige confirmação de compatibilidade. REG-241 restante, D9, homologação integrada e reconciliação de Storage continuam pendentes. Nenhuma migration aplicada. Preservar histórico e não publicar antes do aceite.
