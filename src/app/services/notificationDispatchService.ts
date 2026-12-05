@@ -7,7 +7,6 @@ import {
   NotificationTargetChannel,
   NotificacaoUsuario,
   PreferenciaNotificacao,
-  TipoCanalNotificacao,
   TipoNotificacaoUsuario,
 } from '../types';
 
@@ -44,22 +43,6 @@ const SENSITIVE_KEY_PATTERNS = [
   /file/i,
   /base64/i,
 ];
-
-function mapNotificacaoRow(row: Record<string, unknown>): NotificacaoUsuario {
-  return {
-    id: String(row.id),
-    user_id: String(row.user_id),
-    titulo: String(row.titulo ?? ''),
-    mensagem: String(row.mensagem ?? ''),
-    tipo: (row.tipo as TipoNotificacaoUsuario) || 'notificacao',
-    canal: (row.canal as TipoCanalNotificacao) || 'interna',
-    lida: Boolean(row.lida),
-    link: row.link ? String(row.link) : undefined,
-    metadata: (row.metadata as Record<string, unknown> | undefined) ?? {},
-    created_at: row.created_at ? String(row.created_at) : undefined,
-    updated_at: row.updated_at ? String(row.updated_at) : undefined,
-  };
-}
 
 function mapPreferenciaRow(row: Record<string, unknown>): PreferenciaNotificacao {
   return {
@@ -232,26 +215,9 @@ export async function createInternalNotification(intent: NotificationIntent) {
     } satisfies NotificacaoUsuario;
   }
 
-  if (error && error.message && !error.message.includes('create_internal_notification_for_user')) {
-    throw error;
-  }
-
-  const fallback = await supabase
-    .from('notificacoes_usuario')
-    .insert({
-      user_id: intent.userId,
-      titulo: intent.titulo,
-      mensagem: intent.mensagem,
-      tipo: intent.type,
-      canal: 'interna',
-      link: intent.link,
-      metadata,
-    })
-    .select('*')
-    .single();
-
-  if (fallback.error) throw fallback.error;
-  return mapNotificacaoRow(fallback.data);
+  // Authorization failures must never trigger an alternate direct insert.
+  if (error) throw new Error('Notificação não autorizada ou indisponível.');
+  throw new Error('Serviço de notificações não retornou confirmação.');
 }
 
 export async function trySendEmailNotification(intent: NotificationIntent) {
@@ -307,22 +273,8 @@ export async function logNotificationDispatch(result: NotificationDispatchResult
     });
 
     if (error) {
-      const fallback = await supabase
-        .from('notification_dispatch_logs')
-        .insert({
-          notification_id: result.notificationId ?? null,
-          user_id: result.userId,
-          tipo: result.type,
-          canal: result.channel,
-          status: result.status,
-          provider: result.provider ?? null,
-          error_message: result.errorMessage ?? null,
-          metadata,
-        });
-
-      if (fallback.error) {
-        console.warn('[Supabase] Log de dispatch de notificação não registrado:', fallback.error.message);
-      }
+      // Preserve the authorized RPC path; never bypass it with a direct insert.
+      console.warn('[Supabase] Log de dispatch de notificação não registrado:', error.message);
     }
   } catch (error) {
     console.warn('[Supabase] Erro inesperado ao registrar dispatch de notificação:', error);

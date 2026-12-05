@@ -104,7 +104,13 @@ function replaceGroupContent(groupId: string, source: HTMLElement | null, fallba
     return;
   }
 
-  shell.innerHTML = `<div class="mobile-family-full-map-empty">${fallbackTitle}</div>`;
+  const empty = document.createElement('div');
+
+  empty.className = 'mobile-family-full-map-empty';
+
+  empty.textContent = fallbackTitle;
+
+  shell.appendChild(empty);
 }
 
 function buildGroup(groupId: string, kind: GroupKind, left: number, top: number, width: number, source: HTMLElement | null, fallbackTitle: string) {
@@ -124,7 +130,10 @@ function buildGroup(groupId: string, kind: GroupKind, left: number, top: number,
     cleanupClone(clone);
     shell.appendChild(clone);
   } else {
-    shell.innerHTML = `<div class="mobile-family-full-map-empty">${fallbackTitle}</div>`;
+    const empty = document.createElement('div');
+    empty.className = 'mobile-family-full-map-empty';
+    empty.textContent = fallbackTitle;
+    shell.appendChild(empty);
   }
 
   group.appendChild(shell);
