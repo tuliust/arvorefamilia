@@ -15,7 +15,7 @@ const intent = {
 } satisfies NotificationIntent;
 
 describe('notification dispatch authorization', () => {
-  beforeEach(() => vi.resetAllMocks());
+  beforeEach(() => { vi.resetAllMocks(); });
 
   it('rejects a denied or unavailable RPC without a direct insert', async () => {
     mocks.rpc.mockResolvedValueOnce({ data: null, error: { message: 'create_internal_notification_for_user denied' } });
