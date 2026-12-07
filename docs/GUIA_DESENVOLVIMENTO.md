@@ -10,7 +10,7 @@ A fotografia de continuidade de 23/11/2026 registra main/local/Vercel no SHA a21
 
 
 ```powershell
-cd C:\Users\Tulius\Documents\github\arvorefamilia
+Set-Location -LiteralPath 'C:\Users\Tulius\Documents\03 - Árvore Família\arvorefamilia'
 git status --short --branch
 git fetch origin
 git branch -vv

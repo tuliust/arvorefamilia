@@ -8,7 +8,7 @@ Acesse o [índice canônico e instruções permanentes](docs/README.md). Consult
 
 ## Desenvolvimento local
 
-No diretório local existente (referência de retomada C:\Users\Tulius\Documents\github\arvorefamilia), verificar estado antes de sincronizar. Não substituir o projeto real ou dados familiares por mocks. A instalação requer Node/npm compatíveis com o projeto. O CI versionado usa Node 22; o ambiente de referência Vercel usa Node 24.x. Confirmar as versões do ambiente local.
+No diretório local existente (referência de retomada C:\Users\Tulius\Documents\03 - Árvore Família\arvorefamilia), verificar estado antes de sincronizar. Não substituir o projeto real ou dados familiares por mocks. A instalação requer Node/npm compatíveis com o projeto. O CI versionado usa Node 22; o ambiente de referência Vercel usa Node 24.x. Confirmar as versões do ambiente local.
 
 ```powershell
 git status --short --branch
