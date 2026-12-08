@@ -193,3 +193,7 @@ Em `/admin/gestao-conteudo-pessoas`:
 ## Regra de manutenção
 
 Não recriar documentos paralelos de deploy. Se o processo mudar, atualizar este arquivo e os documentos específicos de operação quando necessário.
+
+## Checkpoint de publicação e organização — 08/12/2026
+
+A main e o [deployment ativo](https://vercel.com/tuliust/arvorefamilia/GRWpbCJYQGfLvdyTM4asT6UdEFkd) foram conferidos em `f8f302a` antes deste complemento. A última evidência local registra o mesmo commit; o bundle e o manifesto coincidem com o SHA-256 remoto informado pelo Drive. Não publicar novamente apenas por documentação. As 91 versões e nomes das migrations correspondem ao ledger remoto; isso não comprova equivalência de schema ou homologação. Seis branches adicionais sem commits exclusivos (uma com seis previews preservados) e nove com trabalho próprio: manter todas até revisão local. Login autenticado e funções Supabase permanecem como homologação separada. [Evidência organizacional](https://github.com/tuliust/arvorefamilia/issues/58#issuecomment-7527544211).
