@@ -197,3 +197,13 @@ Não recriar documentos paralelos de deploy. Se o processo mudar, atualizar este
 ## Checkpoint de publicação e organização — 08/12/2026
 
 A main e o [deployment ativo](https://vercel.com/tuliust/arvorefamilia/GRWpbCJYQGfLvdyTM4asT6UdEFkd) foram conferidos em `f8f302a` antes deste complemento. A última evidência local registra o mesmo commit; o bundle e o manifesto coincidem com o SHA-256 remoto informado pelo Drive. Não publicar novamente apenas por documentação. As 91 versões e nomes das migrations correspondem ao ledger remoto; isso não comprova equivalência de schema ou homologação. Seis branches adicionais sem commits exclusivos (uma com seis previews preservados) e nove com trabalho próprio: manter todas até revisão local. Login autenticado e funções Supabase permanecem como homologação separada. [Evidência organizacional](https://github.com/tuliust/arvorefamilia/issues/58#issuecomment-7527544211).
+
+## Fechamento organizacional — 10/12/2026
+
+Este checkpoint complementa e prevalece sobre pendências organizacionais datadas de 08/12. O corte refere-se à auditoria Windows, não a um novo deploy.
+
+- Fast-forward local `f8f302a` → `07fe72c` concluído; árvore limpa no corte auditado. CI PR e main do checkpoint anterior aprovados; não constitui nova homologação.
+- Um registro de worktree obsoleto removido após validar metadados e objetos. Um worktree principal e dois stashes preservados, sem alteração de refs. Cinco branches candidatas verificadas e mantidas; preservar a branch com previews.
+- Dois bundles passaram por importação isolada e FSCK; `f8f302a` alcançável, cobertura de `07fe72c` não comprovada. ZIP documental e manifesto já arquivados com hash confirmado.
+- Login autenticado e funções Supabase permanecem como homologação separada.
+- Novos bundles não autorizados nesta etapa. Preservar backups existentes e arquivos únicos. Não publicar nem alterar dados ou configuração apenas para integrar documentação.
