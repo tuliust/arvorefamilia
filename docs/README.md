@@ -1,5 +1,7 @@
 # Documentação canônica — Árvore Família
 
+> **Navegação vigente — 10/12/2026.** O fechamento da organização de 10/12 encontra-se em [operação e deploy](operacao/DEPLOY.md). Usar o [guia de desenvolvimento](GUIA_DESENVOLVIMENTO.md) para procedimentos, o [roadmap](ROADMAP.md) para planejamento e o histórico para evidências datadas. Não tratar os checkpoints anteriores como fila atual nem inferir homologação pela sincronização.
+
 > **Ciclo reduzido — 05/12/2026.** Para execução atual, consultar o [checkpoint no README](../README.md#ciclo-reduzido-projetos-2027--checkpoint-05122026) e o [plano central vigente](https://github.com/tuliust/projetos2027-automation/blob/main/RETOMADA.md). As revisões, baselines e roadmaps abaixo permanecem referências históricas e temáticas; não são ordens para retomar escopo ampliado. Candidato de segurança auditado no lockfile, com validação Windows e aceite pendentes. Sem alterações de banco ou produção nesta rodada.
 
 Revisão documental: 29/11/2026. Baseline da aplicação a21cdef8e2be06a36135fdae0686a90f54d8d0b3. A estrutura temática foi adotada na main pelo [merge documental #55](https://github.com/tuliust/arvorefamilia/pull/55), confirmado no commit c30d446814481db346a302a99899bb4aa72e410a em 30/11/2026. Esta revisão complementar não constitui nova homologação. O histórico não constitui instrução vigente. Os contratos reunidos refletem fontes versionadas e confrontos parciais com código; não certificam todos os fluxos nem segurança de produção.
