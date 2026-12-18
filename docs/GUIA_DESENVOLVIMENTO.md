@@ -2,6 +2,10 @@
 
 Revisão documental: 29/11/2026. Trabalhar somente no repositório e Supabase originais. Baseline da aplicação a21cdef8. A reconciliação local anterior não equivale a homologação completa. Não alterar ambientes para produzir documentação.
 
+## Estado vigente e limites — 11/12/2026
+
+A reconciliação de main `2b83d7d` foi comprovada no corte de 11/12; os dois stashes foram preservados. Consultar [deploy e checkpoint](operacao/DEPLOY.md) antes de qualquer nova frente. As rotinas abaixo são referências para intervenções autorizadas, não um checklist a repetir nesta organização. Não executar fetch/pull, instalação, build, QA real, CI ou deploy apenas para confirmar o resultado histórico. Se houver uma necessidade nova de sincronização, verificar primeiro a árvore e preservar trabalho local.
+
 ## Identificação e retomada segura
 
 A fotografia de continuidade de 23/11/2026 registra main/local/Vercel no SHA a21cdef8; o responsável confirmou acesso local com banco real. Projeto Supabase arvorefamilia, ref jimymkzejbhuseozunxl, região sa-east-1, URL https://jimymkzejbhuseozunxl.supabase.co; selecionar a organização correta. Vercel arvorefamilia, produção familiasouzabarros.com.br. A configuração e a execução atuais exigem verificação própria. [Fotografia preservada](historico/fontes_originais/branches/35f856e3/docs/STATUS_E_CONTINUIDADE.md).
@@ -17,7 +21,7 @@ git branch -vv
 git rev-list --left-right --count main...origin/main
 ```
 
-0 0 indica alinhamento; demais casos exigem revisão. Não usar reset --hard, clean ou pull indiscriminado. Preservar .env.local e arquivos não rastreados. Confirmar Node/npm e projeto Supabase; não revelar chaves. Instalar npm.cmd ci; iniciar npm.cmd run dev. CI versionado usa Node 22; Vercel consultada usa Node 24.x. Conferir compatibilidade antes de atualizar runtime.
+Na verificação autorizada de sincronização, 0 0 indica alinhamento; demais casos exigem revisão. Não usar reset --hard, clean ou pull indiscriminado. Preservar .env.local e arquivos não rastreados. Confirmar Node/npm e projeto Supabase; não revelar chaves. Instalar npm.cmd ci; iniciar npm.cmd run dev. CI versionado usa Node 22; Vercel consultada usa Node 24.x. Conferir compatibilidade antes de atualizar runtime.
 
 ## Testes
 

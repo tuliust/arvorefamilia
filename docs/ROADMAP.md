@@ -2,7 +2,11 @@
 
 **Atualização editorial: 30/11/2026.** Este documento não substitui o checklist vivo PROJETOS 2027, nem encerra ações por inferência. Consulte os IDs ARV na planilha oficial.
 
-## Baseline e restrições
+## Prioridade organizacional — 11/12/2026
+
+O [checkpoint operacional](operacao/DEPLOY.md) registra a integração documental do PR #60 e a main `2b83d7d` reconciliada com Windows. A etapa diagnóstica não precisa ser refeita. Priorizar a organização dos documentos responsáveis, referências de backups e materiais existentes; manter os dois stashes e o acervo histórico. A publicação de `f8f302a` e a homologação funcional são independentes. Não abrir PR para main sem o gate de CI/CD, não alterar configurações de deploy nem retomar limpeza. Os IDs e critérios abaixo continuam dependentes do controle oficial; não marcar ações técnicas concluídas por esta revisão editorial.
+
+## Baseline e restrições (histórico)
 
 Main de referência a21cdef8; aplicação reconciliada localmente em 23/11/2026 com Supabase real, sem homologação completa de produção. A migration de setembro tornou historical-files privado; a leitura autenticada e o escopo de privacidade precisam de teste. Não reabrir tarefa de tornar privado como se não tivesse sido executada. A documentação anterior de setembro sobre consistência do primeiro acesso não comprova segurança de autorização. O domínio novo permanece dependente de uma referência de branch; não excluir sem reconciliar Vercel e GitHub.
 
@@ -19,7 +23,7 @@ Main de referência a21cdef8; aplicação reconciliada localmente em 23/11/2026 
 | ARV-018 | Sincronização Windows | Verificar estado após integração, sem apagar trabalho local |
 | ARV-019/020 | Backup definitivo e encerramento | Restauração verificada e critérios de aceite |
 
-## Restrição de execução vigente
+## Restrição de execução — histórico e gates preservados
 
 Na frente documental priorizada em 30/11/2026, não acionar CI, deploy, migrations/repair ou testes sobre dados reais. Usar conectores e VS Code manual conforme necessidade; consultar governança vigente antes de retomar a execução técnica. ARV-015 depende de ARV-010, 011, 012, 013 e 014; ARV-016 depende da homologação e integração; ARV-017 depende de produção validada. Documentação organizada não encerra riscos, testes ou backups.
 

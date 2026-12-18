@@ -4,6 +4,16 @@
 > Escopo: checklist operacional de validação, publicação, Supabase Functions e QA pós-deploy.
 > Status: referência operacional especializada; revisão documental 29/11/2026. Procedimentos sensíveis dependem dos gates do projeto.
 
+## Checkpoint de continuidade — 11/12/2026
+
+- A `main` em [`2b83d7d`](https://github.com/tuliust/arvorefamilia/commit/2b83d7d67fd92d0a9f8c9ce240e1fd25f5fb128c) contém o fechamento documental integrado pelo [PR #60](https://github.com/tuliust/arvorefamilia/pull/60). No corte Windows de 11/12, a raiz oficial, a branch e o origin foram conferidos; HEAD local/remoto alinhados, 0/0, árvore limpa e dois stashes preservados. Não repetir o fast-forward de 10/12 nem aplicar os stashes por conveniência.
+- O deployment de `f8f302a` registrado no checkpoint de 08/12 continua sendo a referência da última publicação observada no corte de reconciliação. A integração documental posterior não é publicação ou homologação. Não publicar apenas para igualar SHAs; preservar o domínio e as referências de branches com previews.
+- Os 91 nomes/versões das migrations coincidiam com o ledger no corte anterior; não é prova de equivalência integral de schema, permissões ou QA. Não reaplicar migrations, reparar o ledger ou invocar funções para fins documentais.
+- Os bundles históricos de `f8f302a` e `ffe8b55` permanecem preservados. A cobertura Git de `2b83d7d` e a restauração integral ainda não foram comprovadas. Não gerar cópias redundantes. Materiais e backups existentes ficam protegidos.
+- Limpeza suspensa. O workflow de CI em `.github/workflows/ci.yml` não tem filtro de caminhos: push na main ou PR para main pode executar CI inclusive em mudanças documentais. A regra `git.deploymentEnabled.main: false` não desativa CI, nem garante ausência de previews. Não alterar guardas, executar o agendador ou iniciar publicação para integrar documentação. Consultar os critérios de autorização e o [guia de desenvolvimento](../GUIA_DESENVOLVIMENTO.md).
+
+As seções datadas abaixo preservam evidências históricas; este checkpoint prevalece sobre instruções de retomada superadas. QA autenticado, revisão de permissões, Storage e validações funcionais são frentes independentes.
+
 ## Objetivo
 
 Concentrar o procedimento de deploy em um único documento operacional. Este arquivo substitui o antigo `docs/operacao/DEPLOYMENT.md` e o antigo índice local de operação.
@@ -51,7 +61,7 @@ Quando houver alteração em `supabase/functions/*`, o push para GitHub não gar
 
 ### Função `generate-person-insights`
 
-Alterações nessa função exigem deploy manual ou pipeline equivalente:
+Alterações nessa função exigem deploy manual ou pipeline equivalente em frente autorizada. Os exemplos seguintes não são instruções para executar durante organização documental:
 
 ```bash
 supabase functions deploy generate-person-insights
@@ -81,7 +91,7 @@ Depois do deploy:
 
 ## Migrations Supabase
 
-Quando houver migration nova:
+Exemplo de comando para uma migration nova, somente em frente autorizada após conferência do alvo, ledger, backup recuperável e validação isolada. Não executar como rotina de organização documental:
 
 ```bash
 npx supabase db push

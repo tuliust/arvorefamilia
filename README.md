@@ -6,6 +6,10 @@ Website familiar da Família Souza Barros: árvore genealógica, perfis, relacio
 
 Acesse o [índice canônico e instruções permanentes](docs/README.md). Consulte [produto](docs/PRODUTO_E_ESTRATEGIA.md), [arquitetura](docs/ARQUITETURA_TECNICA.md), [banco](docs/BANCO_DE_DADOS.md), [segurança](docs/SEGURANCA_E_PRIVACIDADE.md) e [roadmap](docs/ROADMAP.md). [Auditoria e fontes](AUDITORIA_E_MAPA.md) e [histórico](docs/historico/README.md) preservam a evolução.
 
+## Estado de continuidade — 11/12/2026
+
+O [checkpoint operacional vigente](docs/operacao/DEPLOY.md) registra o alinhamento de main em `2b83d7d` no corte de 11/12. A publicação anterior e o aceite funcional são evidências independentes. Não repetir sincronizações já comprovadas, acionar CI ou publicar apenas para atualizar documentação. Preservar stashes, histórico e backups; limpeza suspensa.
+
 ## Desenvolvimento local
 
 No diretório local existente (referência de retomada C:\Users\Tulius\Documents\03 - Árvore Família\arvorefamilia), verificar estado antes de sincronizar. Não substituir o projeto real ou dados familiares por mocks. A instalação requer Node/npm compatíveis com o projeto. O CI versionado usa Node 22; o ambiente de referência Vercel usa Node 24.x. Confirmar as versões do ambiente local.
@@ -41,6 +45,6 @@ npm.cmd run test:e2e
 
 Não fazer push/merge na main automaticamente: pode disparar publicação. Não executar migrations ou funções por conveniência. Consultar [deploy](docs/operacao/DEPLOY.md), [QA](docs/operacao/QA_MANUAL.md) e [atribuições](docs/ATTRIBUTIONS.md). Alterações documentais não constituem homologação do aplicativo.
 
-## Ciclo reduzido PROJETOS 2027 — checkpoint 05/12/2026
+## Histórico — ciclo reduzido PROJETOS 2027, 05/12/2026
 
-Referência operacional: [RETOMADA](https://github.com/tuliust/projetos2027-automation/blob/main/RETOMADA.md). Esta branch contém estabilização seletiva; a main e produção não foram atualizadas. Evidência local anterior: 58/58 testes, typecheck e build aprovados; audit produção 0/completo 1. Candidato final: override escopado de tar 8.1.3 no Tailwind oxide, lockfile resolvido e audit completo zero em sandbox (sem scripts). Revalidar npm ci, auditorias, typecheck, test e build no Windows; sem .env.local de produção. Mudança maior de tar exige confirmação de compatibilidade. REG-241 restante, D9, homologação integrada e reconciliação de Storage continuam pendentes. Nenhuma migration aplicada. Preservar histórico e não publicar antes do aceite.
+Registro histórico daquele candidato, não fila de execução vigente. Naquele corte, a branch candidata continha estabilização seletiva; a main e produção ainda não haviam sido atualizadas por aquele candidato. Evidência local anterior: 58/58 testes, typecheck e build aprovados; audit produção 0/completo 1. Candidato final: override escopado de tar 8.1.3 no Tailwind oxide, lockfile resolvido e audit completo zero em sandbox (sem scripts). Naquele corte, a validação prevista no Windows incluía npm ci, auditorias, typecheck, testes e build, sem configuração de produção. A compatibilidade da mudança maior de tar ainda precisava ser confirmada. REG-241 restante, D9, homologação integrada e reconciliação de Storage estavam pendentes naquele corte. Nenhuma migration havia sido aplicada.
